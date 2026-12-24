@@ -10,6 +10,8 @@ from __future__ import annotations
 
 import sys
 
+from langchain.agents import create_agent
+from langchain_core.messages import HumanMessage, SystemMessage
 from langchain_core.runnables import RunnableConfig
 
 from voltline.models import get_model  # noqa: F401
@@ -17,10 +19,22 @@ from voltline.observability import flush, run_config
 
 SYSTEM_PROMPT = "You are a helpful assistant for Voltline, an electronics retailer. Answer in one or two sentences."
 
+agent = create_agent(
+    model=get_model(),
+    tools=[],
+    system_prompt=SYSTEM_PROMPT
+)
 
 def ask(question: str, config: RunnableConfig | None = None) -> str:
     """Send the question (with SYSTEM_PROMPT) to the model and return the answer as a plain string."""
-    raise NotImplementedError("Exercise 00: implement ask")
+    response = agent.invoke(
+        {
+            "messages": [HumanMessage(question), SystemMessage(SYSTEM_PROMPT)],   
+        }, 
+        config=config
+    )
+
+    return response["messages"][-1].content
 
 
 if __name__ == "__main__":
