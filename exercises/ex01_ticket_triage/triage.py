@@ -61,7 +61,7 @@ Labels:
   - valid values: {Intent}
   - fallback: "other"
 - urgency: 
-  - description: high is for anything that could hurt someone, money we took by mistake, legal trouble, or when they need it in the next couple of days. Most problems are medium: something broken, a return or refund, a payment, an order that's late, a customer who can't get into their account, or someone asking us to call them back. Low: questions, and routine changes where nothing is wrong, such as deleting an account or cancelling an order. A user unable to login or a double charge is not routine.
+  - description: high is for anything that could hurt someone, money we took by mistake, legal trouble (including threats to fill a chargeback with my bank or report you to a consumer protection authority), or when they need it in the next couple of days. Most problems are medium: something broken, a return or refund, a payment, an order that's late, a customer who can't get into their account, or someone asking us to call them back. Low: questions, and routine changes where nothing is wrong, such as deleting an account or cancelling an order, or for example "can you tell me where it is", or complaining about a rude courier when nothing is broken or late. A user unable to login or a double charge is not routine. The customer's tone doesn't change urgency. Being angry or saying "now", repeatedly asking, making demands doesn't make it more urgent. If a ticket fits more than one level, use the higher one.
   - valid values: {Urgency}
   - fallback: "low"
 - sentiment: negative, neutral or positive. A problem described calmly isn't negative.
@@ -78,7 +78,7 @@ Labels:
   - description: the amount the customer asks to get back, as a number (€1,299 → 1299.0), or null.
   - fallback: None
 - requires_human
-  - description: Send it to a person when the customer asks for one, when they want something our normal policy doesn't allow (discounts, price matching, compensation, exceptions), when someone could get hurt, when there's legal trouble, and for big refunds over 500€. Angry customers aren't a reason on their own. Staff is needed for routine requests where nothing is wrong, such as a user unable to login or a double charge. Big refunds still need a person even if nothing is wrong.
+  - description: Send it to a person when the customer asks for one, when they want something our normal policy doesn't allow (discounts, price matching, compensation, exceptions), when someone could get hurt, when there's legal trouble (including threats to fill a chargeback with my bank or report you to a consumer protection authority), and for big refunds over 500€. Angry customers aren't a reason on their own. No staff needed for routine requests where nothing is wrong, such as deleting an account or cancelling an order. Big refunds still need a person even if nothing is wrong. No staff needed either for money taken that shouldn't have been, unless there is also legal trouble.
   - fallback: false
 - summary:
   - description: one short English sentence.
