@@ -78,7 +78,7 @@ Labels:
   - description: the amount the customer asks to get back, as a number (€1,299 → 1299.0), or null.
   - fallback: None
 - requires_human
-  - description: Send it to a person when the customer asks for one, when they want something our normal policy doesn't allow (discounts, price matching, compensation, exceptions), when someone could get hurt, when there's legal trouble, and for big refunds over 300€. Angry customers aren't a reason on their own. No staff needed for routine requests where nothing is wrong, such as a user unable to login or a double charge.
+  - description: Send it to a person when the customer asks for one, when they want something our normal policy doesn't allow (discounts, price matching, compensation, exceptions), when someone could get hurt, when there's legal trouble, and for big refunds over 500€. Angry customers aren't a reason on their own. Staff is needed for routine requests where nothing is wrong, such as a user unable to login or a double charge. Big refunds still need a person even if nothing is wrong.
   - fallback: false
 - summary:
   - description: one short English sentence.
